@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Қорқыныш тесті</title>
+    <link rel="stylesheet" href="../static/test.css">
+    <link rel="stylesheet" href="../static/glav.css">
+</head>
+<body>
+    <!-- Навигация с главной страницы -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="sun-icon">☀️</span>
+            <span class="logo-text">BraveTalk</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/test" class="active">Сынақ</a></li>
+            <li><a href="/exercises">Жаттығулар</a></li>
+            <li><a href="/motivation">Мотивациялар</a></li>
+            <li><a href="/otzyv">Пікір және қолдау</a></li>
+        </ul>
+        <div class="user-icon"><a href="/profile">👤</a></div>
+    </nav>
+
+    <div class="test-container">
+        <div class="test-header">
+            <div class="test-icon">🎯</div>
+            <h1 class="test-title">Қорқыныш тесті</h1>
+            <p class="test-subtitle">
+                8 сұраққа жауап беріп, қорқынышыңыздың түрін және деңгейін анықтаңыз.
+                Әрбір жауапқа 1-ден 5-ке дейін бағалау беріңіз, мұнда 1 - "мүлдем жоқ",
+                5 - "өте күшті".
+            </p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 12.5%"></div>
+            </div>
+            <div class="progress-text">
+                <span>Сұрақ: <span id="currentQuestion">1</span>/8</span>
+                <span>Баға: <span id="currentScore">0</span>/40</span>
+            </div>
+        </div>
+
+        <form id="testForm">
+            <!-- Вопросы будут подставляться JavaScript -->
+            <div class="question-container" id="questionContainer">
+                <!-- Динамически загружаемые вопросы -->
+            </div>
+
+            <div class="test-buttons">
+                <button type="button" class="test-btn btn-prev" id="prevBtn" disabled>
+                    <span>⬅</span> Алдыңғы
+                </button>
+                <button type="button" class="test-btn btn-next" id="nextBtn">
+                    Келесі <span>➡</span>
+                </button>
+                <button type="submit" class="test-btn btn-submit" id="submitBtn" style="display: none;">
+                    Нәтижелерді алу <span>📊</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Облака с главной -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <script>
+        // Вопросы теста
+        const questions = [
+            {
+                id: 1,
+                text: "Үлкен аудитория алдында сөйлегенде, менің қолдарым қалтырайды немесе терлейді",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 2,
+                text: "Мен өзімді басқалардың пікіріне тым қатты бағынғандай сезінемін",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 3,
+                text: "Сөйлеу барысында менің ойым ұшып қалады және не айтатынымды ұмытып қаламын",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 4,
+                text: "Мен басқалар менің айтқанымды сынайды немесе күлкіге алып қояды деп қорқамын",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 5,
+                text: "Сөйлеу алдында менің жүрегім қатты соға бастайды және тынысым бұзылады",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 6,
+                text: "Мен өзімнің дауысымның дірілдегенін сезінемін және бұл мені қобалжытады",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 7,
+                text: "Менің өзімді-өзім қорлағаным сезіліп, өзімді төмен бағалайтыным болады",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            },
+            {
+                id: 8,
+                text: "Аудиторияның көзін тікелей қарай алмаймын, менің көзім төмен қарап қалады",
+                options: [
+                    { value: 1, label: "Мүлдем жоқ" },
+                    { value: 2, label: "Сирек" },
+                    { value: 3, label: "Кейде" },
+                    { value: 4, label: "Жиі" },
+                    { value: 5, label: "Әрқашан" }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let answers = new Array(questions.length).fill(0);
+        let totalScore = 0;
+
+        // Элементы DOM
+        const questionContainer = document.getElementById('questionContainer');
+        const progressFill = document.getElementById('progressFill');
+        const currentQuestionSpan = document.getElementById('currentQuestion');
+        const currentScoreSpan = document.getElementById('currentScore');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const testForm = document.getElementById('testForm');
+
+        // Загружаем текущий вопрос
+        function loadQuestion(index) {
+            const question = questions[index];
+
+            let optionsHTML = '';
+            question.options.forEach((option, i) => {
+                const isSelected = answers[index] === option.value;
+                optionsHTML += `
+                    <div class="option-item ${isSelected ? 'selected' : ''}"
+                         data-value="${option.value}"
+                         onclick="selectOption(${index}, ${option.value})">
+                        <div class="option-radio"></div>
+                        <div class="option-label">${option.label}</div>
+                        <div class="option-value">${option.value} балл</div>
+                    </div>
+                `;
+            });
+
+            questionContainer.innerHTML = `
+                <div class="question-header">
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${question.text}</div>
+                </div>
+                <div class="options-container">
+                    ${optionsHTML}
+                </div>
+            `;
+
+            // Обновляем прогресс
+            progressFill.style.width = `${((index + 1) / questions.length) * 100}%`;
+            currentQuestionSpan.textContent = index + 1;
+            currentScoreSpan.textContent = totalScore;
+
+            // Обновляем кнопки
+            prevBtn.disabled = index === 0;
+            nextBtn.style.display = index === questions.length - 1 ? 'none' : 'flex';
+            submitBtn.style.display = index === questions.length - 1 ? 'flex' : 'none';
+        }
+
+        // Выбор варианта ответа
+        window.selectOption = function(questionIndex, value) {
+            const oldValue = answers[questionIndex];
+            answers[questionIndex] = value;
+
+            // Пересчитываем общий балл
+            totalScore = answers.reduce((sum, val) => sum + val, 0);
+            currentScoreSpan.textContent = totalScore;
+
+            // Перезагружаем вопрос для обновления стилей
+            loadQuestion(currentQuestionIndex);
+        };
+
+        // Переход к следующему вопросу
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        // Переход к предыдущему вопросу
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        });
+
+        // Отправка формы
+        testForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Проверяем, все ли вопросы отвечены
+            const unanswered = answers.filter(answer => answer === 0).length;
+            if (unanswered > 0) {
+                alert('Барлық сұрақтарға жауап беріңіз!');
+                return;
+            }
+
+            // Перенаправляем на страницу результата
+            window.location.href = `/test-result?score=${totalScore}`;
+        });
+
+        // Загружаем первый вопрос при загрузке страницы
+        window.addEventListener('load', () => {
+            loadQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - {{ exercise.name }}</title>
+    <link rel="stylesheet" href="../static/video1.css">
+    <style>
+        .cart-btn {
+            position: absolute;
+            top: 20px;
+            right: 70px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: {% if in_cart %}#FFD700{% else %}#666{% endif %};
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-btn.in-cart {
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">☀️</span>
+            <span class="logo-text">BraveTalk</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="content-wrapper">
+            <div class="avatar avatar-left"></div>
+
+            <div class="video-container">
+                <a href="/exercises"><button class="close-btn">✕</button></a>
+
+                {% if user %}
+                <form method="post" action="{% if in_cart %}/cart/remove{% else %}/cart/add{% endif %}" style="display: inline;">
+                    <input type="hidden" name="item_id" value="{{ exercise.Id }}">
+                    <input type="hidden" name="item_type" value="exercise">
+                    <button type="submit" class="cart-btn {% if in_cart %}in-cart{% endif %}">
+                        {% if in_cart %}⭐{% else %}☆{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+
+                <div class="text-content">
+                    <h2>{{ exercise.name }}</h2>
+                    <p>Бұл жаттығу сіздің сөйлеу дағдыларыңызды дамытуға арналған. Төмендегі бейнені қарап, нұсқауларды орындаңыз.</p>
+                </div>
+
+                <!-- Видео из базы данных -->
+                <div class="video-player">
+                    <video controls width="100%">
+                        <source src="../static/videos/{{ exercise.video }}.mp4" type="video/mp4">
+                        Сіздің браузеріңіз видео форматты қолдамайды.
+                    </video>
+                </div>
+            </div>
+
+            <div class="avatar avatar-right"></div>
+        </div>
+    </main>
+
+    <script>
+        // AJAX для кнопки корзины
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartBtn = document.querySelector('.cart-btn');
+            if (cartBtn) {
+                cartBtn.addEventListener('click', async function(e) {
+                    e.preventDefault();
+
+                    const form = this.closest('form');
+                    const formData = new FormData(form);
+
+                    try {
+                        const response = await fetch('/api/cart/toggle', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                item_id: formData.get('item_id'),
+                                item_type: formData.get('item_type')
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Меняем состояние кнопки
+                            if (data.action === 'added') {
+                                this.textContent = '⭐';
+                                this.classList.add('in-cart');
+                                this.style.color = '#FFD700';
+                                form.action = '/cart/remove';
+                            } else {
+                                this.textContent = '☆';
+                                this.classList.remove('in-cart');
+                                this.style.color = '#666';
+                                form.action = '/cart/add';
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Ошибка при работе с корзиной:', error);
+                        form.submit();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

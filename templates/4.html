@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Тіркелу</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    <div class="logo">
+        <span class="sun-icon">☀️</span>
+        <span class="logo-text">BraveTalk</span>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-form">
+            <h2>Тіркелу</h2>
+
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="/register">
+                <h3>Есіміңізді енгізіңіз!</h3>
+                <input type="text" name="name" placeholder="Есіміңіз" class="input-field" value="{{ name | default('') }}" required>
+
+                <h3>Тегіңізді енгізіңіз!</h3>
+                <input type="text" name="surname" placeholder="Тегіңіз" class="input-field" value="{{ surname | default('') }}" required>
+
+                <h3>Email</h3>
+                <input type="email" name="email" placeholder="Email" class="input-field" value="{{ email | default('') }}" required>
+
+                <h3>Құпия сөз ойластырыңыз!</h3>
+                <input type="password" name="password" placeholder="Құпия сөз" class="input-field" required>
+
+                <button type="submit" class="auth-button">Келісу</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Аккаунтыңыз бар ма? <a href="/login">Кіру</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="illustration">
+        <div class="podium left"></div>
+        <div class="speaker"></div>
+        <div class="podium right"></div>
+    </div>
+
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+</body>
+</html>

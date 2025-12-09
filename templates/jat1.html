@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Жаттығулар</title>
+    <link rel="stylesheet" href="../static/styles.css">
+    <style>
+        /* Добавляем стили для прокрутки */
+        body {
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card.active {
+            background: rgba(230, 230, 250, 0.95);
+            border: 2px solid #7B68EE;
+        }
+
+        .card-text {
+            flex: 1;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .card-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .icon-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            background: #D3D3D3;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .icon:hover {
+            background: #B0B0B0;
+        }
+
+        .icon.thumbs-up {
+            background: #E8E8E8;
+        }
+
+        .icon.puzzle {
+            background: #D3D3D3;
+        }
+
+        .icon.lock {
+            background: #C0C0C0;
+        }
+
+        .icon.cart {
+            background: #D3D3D3;
+        }
+
+        /* Облака */
+        .cloud {
+            position: fixed;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 120px;
+            height: 50px;
+            top: 20px;
+            left: 10%;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 20px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 20px;
+        }
+
+        .cloud2 {
+            width: 100px;
+            height: 40px;
+            top: 60px;
+            right: 15%;
+        }
+
+        .cloud2::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 50px;
+            height: 35px;
+            top: -12px;
+            right: 15px;
+        }
+
+        /* Нижние облака */
+        .bottom-clouds {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .bottom-cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.7;
+        }
+
+        .bc1 {
+            width: 200px;
+            height: 80px;
+            bottom: 20px;
+            left: 5%;
+        }
+
+        .bc2 {
+            width: 180px;
+            height: 70px;
+            bottom: 30px;
+            right: 10%;
+        }
+
+        /* Шапка */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .logo .sun-icon {
+            font-size: 32px;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #87CEEB;
+            color: white;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 25px;
+            padding: 8px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 200px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-link {
+            position: relative;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-icon {
+            width: 45px;
+            height: 45px;
+            background: #C8A2F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .user-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .user-icon a {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Кнопка закрытия */
+        .close-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            z-index: 100;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        /* Анимация для карточек при прокрутке */
+        .card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+        .card:nth-child(9) { animation-delay: 0.9s; }
+        .card:nth-child(10) { animation-delay: 1.0s; }
+        .card:nth-child(11) { animation-delay: 1.1s; }
+        .card:nth-child(12) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Стили для формы добавления в корзину */
+        .cart-form {
+            display: inline;
+        }
+
+        .cart-form button {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .card-text {
+                order: 1;
+            }
+
+            .card-icons {
+                order: 2;
+                flex-direction: row;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхние облака -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">
+            <span class="sun-icon">☀️</span>
+            <span class="logo-text">BraveTalk</span>
+        </div>
+
+        <nav>
+            <a href="/exercises" class="active">Жаттығулар</a>
+            <a href="/motivation">Мотивациялар</a>
+            <a href="/otzyv">Пікір және қолдау</a>
+        </nav>
+
+
+        <div class="user-info">
+            {% if user %}
+                <a href="/cart" class="cart-link">
+                    🛒
+                    <span class="cart-count" id="cartCount">{{ cart_items|length }}</span>
+                </a>
+            {% endif %}
+            <div class="user-icon">
+                <a href="/profile">👤</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Задание 1 -->
+        <div class="card">
+            <a href="/exercise/1" style="text-decoration: none; color: inherit;">
+                <div class="card-text">1. Дикциямен жумыс</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="1">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(1) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(1) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 2 -->
+        <div class="card">
+            <a href="https://youtu.be/HFDJrLlyOzE?si=9VrT7-5SGMW9plcJ" style="text-decoration: none; color: inherit;">
+                <div class="card-text">2. Таза сөйлеу жаттығулары</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="2">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(2) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(2) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 3 -->
+        <div class="card">
+            <a href="https://youtu.be/ztm-pl1dXE8?si=YC88VdkkdNFoyk-j" style="text-decoration: none; color: inherit;">
+                <div class="card-text">3. Паразит сөздерден құтылу</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="3">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(3) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(3) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 4 -->
+        <div class="card">
+            <a href="https://youtu.be/32G9QImofAQ?si=j36UGwRs7iTBKp2p" style="text-decoration: none; color: inherit;">
+                <div class="card-text">4. Тұтықпай,кекештенбей сөйлеуді үйрену</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="4">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(4) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(4) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 5 -->
+        <div class="card">
+            <a href="https://youtu.be/3BfeKFy1mwI?si=ReuG7taJjp7iX7op" style="text-decoration: none; color: inherit;">
+                <div class="card-text">5. Сөздік қорды дамыту,көбейту</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="5">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(5) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(5) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 6 -->
+        <div class="card">
+            <a href="https://youtu.be/aNaaqxqQWc4?si=Tc8OKONEKW2V5n6w" style="text-decoration: none; color: inherit;">
+                <div class="card-text">6. Асықпай немесе тез сөйлейсізбе?Бірқалыпты сөйлеуді үйрену</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="6">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(6) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(6) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 7 -->
+        <div class="card">
+            <a href="https://youtu.be/WgsjVKON7Ww?si=UVRoRe4l2NoDcr-t" style="text-decoration: none; color: inherit;">
+                <div class="card-text">7. Жағымсыз дауыстан құтылу</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="7">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(7) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(7) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 8 -->
+        <div class="card">
+            <a href="https://youtu.be/S2bJJVqVQfA?si=Lxg1987lfadK6Zm8" style="text-decoration: none; color: inherit;">
+                <div class="card-text">8. Жақ сүйектеріне арналған арнайы жаттығулар</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="8">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(8) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(8) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 9 -->
+        <div class="card">
+            <a href="https://youtu.be/g04NUlHVaCI?si=aZd8XMG5Us-Mo4fp" style="text-decoration: none; color: inherit;">
+                <div class="card-text">9. Әдемі сөйлеу.Артикуляция</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="9">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(9) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(9) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 10 -->
+        <div class="card">
+            <a href="https://youtu.be/dvVD0KJA76E?si=EaOm5SkRoBG0lHTf" style="text-decoration: none; color: inherit;">
+                <div class="card-text">10. Дұрыс тыныс алу пайдасы</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="10">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(10) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(10) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 11 -->
+        <div class="card">
+            <a href="https://youtu.be/OtVrQVq4NgM?si=R9OCj9T1b72meI3M" style="text-decoration: none; color: inherit;">
+                <div class="card-text">11. Тіл шымылдығын дамыту</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="11">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(11) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(11) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Задание 12 -->
+        <div class="card">
+            <a href="https://youtu.be/UX6auoEjSt8?si=54_8_KajvZ6CppyH" style="text-decoration: none; color: inherit;">
+                <div class="card-text">12. Сөйлеу табиғатын жаксарту</div>
+            </a>
+            <div class="card-icons">
+                <div class="icon-row">
+                    <div class="icon thumbs-up">👍</div>
+                    {% if user %}
+                    <form method="post" action="/cart/add" class="cart-form">
+                        <input type="hidden" name="item_id" value="12">
+                        <input type="hidden" name="item_type" value="exercise">
+                        <button type="submit" class="icon cart"
+                                style="border: none; font-size: 16px; background: {% if cart_items.get(12) %}#FFD700{% else %}#D3D3D3{% endif %};">
+                            {% if cart_items.get(12) %}⭐{% else %}☆{% endif %}
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <div class="icon-row">
+                    <div class="icon puzzle">🧩</div>
+                    <div class="icon lock">🔒</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка закрытия -->
+    <a href="/" class="close-btn">✕</a>
+
+    <!-- Нижние облака -->
+    <div class="bottom-clouds">
+        <div class="bottom-cloud bc1"></div>
+        <div class="bottom-cloud bc2"></div>
+    </div>
+
+    <script>
+        // Добавляем интерактивность для иконок
+        document.addEventListener('DOMContentLoaded', function() {
+            const thumbsUpIcons = document.querySelectorAll('.thumbs-up');
+            const puzzleIcons = document.querySelectorAll('.puzzle');
+            const lockIcons = document.querySelectorAll('.lock');
+            const cartButtons = document.querySelectorAll('.cart-form button');
+
+            // Обработка лайков
+            thumbsUpIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.background = '#90EE90';
+                    setTimeout(() => {
+                        this.style.background = '#E8E8E8';
+                    }, 300);
+                });
+            });
+
+            // Обработка пазлов
+            puzzleIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.background = '#87CEEB';
+                    setTimeout(() => {
+                        this.style.background = '#D3D3D3';
+                    }, 300);
+                });
+            });
+
+            // Обработка замков
+            lockIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.style.background = '#FFB6C1';
+                    setTimeout(() => {
+                        this.style.background = '#C0C0C0';
+                    }, 300);
+                });
+            });
+
+            // AJAX для добавления в корзину
+            cartButtons.forEach(button => {
+                button.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const form = this.closest('form');
+                    const formData = new FormData(form);
+                    const itemId = formData.get('item_id');
+
+                    try {
+                        const response = await fetch('/api/cart/toggle', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                item_id: itemId,
+                                item_type: 'exercise'
+                            })
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Меняем иконку
+                            if (data.action === 'added') {
+                                this.textContent = '⭐';
+                                this.style.background = '#FFD700';
+                            } else {
+                                this.textContent = '☆';
+                                this.style.background = '#D3D3D3';
+                            }
+
+                            // Обновляем счетчик корзины
+                            updateCartCount();
+                        }
+                    } catch (error) {
+                        console.error('Ошибка при добавлении в корзину:', error);
+                        // Fallback к обычной отправке формы
+                        form.submit();
+                    }
+                });
+            });
+
+            // Обработка клика по карточкам
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    cards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Плавная прокрутка к верху при загрузке
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Обновление счетчика корзины
+            async function updateCartCount() {
+                try {
+                    const response = await fetch('/api/cart/count');
+                    const data = await response.json();
+                    document.getElementById('cartCount').textContent = data.count;
+                } catch (error) {
+                    console.error('Ошибка при обновлении счетчика корзины:', error);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

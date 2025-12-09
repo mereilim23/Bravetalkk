@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Пікірлер</title>
+    <link rel="stylesheet" href="../static/otz.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="sun-icon">☀️</span>
+                <span class="brand">BraveTalk</span>
+            </div>
+            <nav>
+                <a href="/exercises">Жаттығулар</a>
+                <a href="/motivation">Мотивациялар</a>
+                <a href="/otzyv" class="active">Пікір және қолдау</a>
+            </nav>
+            <div class="user-menu">
+                <div class="user-icon" id="userIcon">
+                    <span id="userInitials">👤</span>
+                </div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <p class="user-name" id="displayUserName">Пайдаланушы</p>
+                    <button class="logout-btn" id="logoutBtn">Шығу</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Сообщение для неавторизованных пользователей -->
+        <div id="authMessage" class="auth-message" style="display: none;" align="center;margin: 40px 0 20px;">
+            <div class="message-box">
+                <h2>Пікір қалдыру үшін аккаунтқа кіріңіз</h2>
+                <p>Пікір қалдыру және басқа пайдаланушылардың пікірлерін көру үшін аккаунтыңызға кіруіңіз қажет.</p>
+                <div class="auth-buttons">
+                    <a href="/login" class="auth-btn login-btn">Кіру</a>
+                    <a href="/register" class="auth-btn register-btn">Тіркелу</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+            <!-- Отзывы будут загружаться динамически -->
+        </div>
+
+        <!-- Форма для нового отзыва -->
+        <div class="review-form-container" id="reviewFormContainer">
+            <div class="form-wrapper">
+                <h2>Пікіріңізді қалдырыңыз</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewText">Пікіріңіз:</label>
+                        <textarea id="reviewText" required placeholder="Өз пікіріңізді жазыңыз..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Жіберу</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div class="decorative-elements">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentUser = {
+            name: '',
+            surname: '',
+            email: '',
+            initials: ''
+        };
+
+        const reviewForm = document.getElementById('reviewForm');
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        const reviewFormContainer = document.getElementById('reviewFormContainer');
+        const authMessage = document.getElementById('authMessage');
+        const userIcon = document.getElementById('userIcon');
+        const userInitials = document.getElementById('userInitials');
+        const displayUserName = document.getElementById('displayUserName');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        // Проверка авторизации при загрузке страницы
+        async function checkAuthentication() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+
+                if (data.authenticated) {
+                    // Если авторизован, загружаем данные пользователя и отзывы
+                    await loadUserData();
+                    await loadReviews();
+                    showContent();
+                } else {
+                    // Если не авторизован, показываем сообщение
+                    showAuthMessage();
+                }
+            } catch (error) {
+                console.error('Error checking authentication:', error);
+                showAuthMessage();
+            }
+        }
+
+        // Показать сообщение о необходимости авторизации
+        function showAuthMessage() {
+            authMessage.style.display = 'block';
+            reviewFormContainer.style.display = 'none';
+            reviewsGrid.style.display = 'none';
+        }
+
+        // Показать основной контент (для авторизованных пользователей)
+        function showContent() {
+            authMessage.style.display = 'none';
+            reviewFormContainer.style.display = 'block';
+            reviewsGrid.style.display = 'grid';
+        }
+
+        // Получение данных пользователя при загрузке страницы
+        async function loadUserData() {
+            try {
+                const response = await fetch('/api/current-user');
+                if (response.ok) {
+                    const user = await response.json();
+                    if (user) {
+                        currentUser = {
+                            name: user.Name,
+                            surname: user.Surname,
+                            email: user.Email,
+                            initials: getInitials(user.Name + ' ' + user.Surname)
+                        };
+                        updateUserInterface();
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        // Функция для получения инициалов
+        function getInitials(fullName) {
+            const parts = fullName.trim().split(' ');
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return fullName.substring(0, 2).toUpperCase();
+        }
+
+        // Функция для получения текущей даты
+        function getCurrentDate() {
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+
+        // Обновление интерфейса пользователя
+        function updateUserInterface() {
+            userInitials.textContent = currentUser.initials;
+            displayUserName.textContent = currentUser.name + ' ' + currentUser.surname;
+        }
+
+        // Функция для создания карточки отзыва
+        function createReviewCard(name, text, date, initials) {
+            const colors = ['#E8D5FF', '#FFE5D5', '#D5F5FF', '#FFD5E5', '#E5FFD5'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            const card = document.createElement('div');
+            card.className = 'review-card new-review';
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="avatar" style="background: ${randomColor};">${initials}</div>
+                    <div class="user-info">
+                        <h3>${name}</h3>
+                        <p class="date">${date}</p>
+                    </div>
+                </div>
+                <div class="review-content">
+                    <p>${text}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        // Загрузка отзывов с сервера
+        async function loadReviews() {
+            try {
+                const response = await fetch('/api/reviews');
+                const reviews = await response.json();
+
+                const reviewsGrid = document.getElementById('reviewsGrid');
+                reviewsGrid.innerHTML = '';
+
+                // Добавляем отзывы с сервера
+                reviews.forEach(review => {
+                    const reviewCard = createReviewCard(
+                        review.user_name,
+                        review.text,
+                        review.date,
+                        review.user_initials
+                    );
+                    reviewsGrid.appendChild(reviewCard);
+                    setTimeout(() => {
+                        reviewCard.classList.add('show');
+                    }, 10);
+                });
+
+                // Добавляем статические отзывы если нет отзывов с сервера
+                if (reviews.length === 0) {
+                    addStaticReviews();
+                }
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+                addStaticReviews(); // Показываем статические отзывы при ошибке
+            }
+        }
+
+        // Функция для добавления статических отзывов
+        function addStaticReviews() {
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            const staticReviews = [
+                {
+                    name: "Арғынбекқызы Айсара",
+                    text: "Сайт өте қызықты! Мағаналары ұнады!Өз қоркынышымды және бірмөм атурғын видеолар шынымнде кемектессді!Өсірілердін де қолдарынызадан келеді!",
+                    date: "9.09.2025",
+                    initials: "АА"
+                },
+                {
+                    name: "Зарлыкова Күндыз",
+                    text: "Керемет сайт екен! Мұндағы мәліметтер мен видеолар маған көп көмектесті. Өзімді жақсылықтықпуге және қоркынышымды женупге көмектесінуіңа Барлығыңызға үсынамын!",
+                    date: "10.09.2025",
+                    initials: "ЗК"
+                },
+                {
+                    name: "Рымбек Мерейлім",
+                    text: "Маған бәрі қатты ұнады! Әсіресе видеолар өте пайдалы екен. Бүрын өзімді сенімсіз сезінетінімін, енді бойымда күш пайда болды. Сіздер де қолдарынызадан келетініне сеніңіздер!",
+                    date: "12.09.2025",
+                    initials: "РМ"
+                },
+                {
+                    name: "Қаржауов Бақдәулет",
+                    text: "Шын жүректен алғыс айтамын! Мұндай пайдалы ақпарат пен қоңдайлар табу қиын. Осы сайттың арқасында өз-өзіме сенімдірек бола бастадым. Барлығыңызға да өз жолыңызды таба аласыздар!",
+                    date: "18.09.2025",
+                    initials: "КБ"
+                }
+            ];
+
+            staticReviews.forEach(review => {
+                const reviewCard = createReviewCard(
+                    review.name,
+                    review.text,
+                    review.date,
+                    review.initials
+                );
+                reviewsGrid.appendChild(reviewCard);
+                setTimeout(() => {
+                    reviewCard.classList.add('show');
+                }, 10);
+            });
+        }
+
+        // Обработка отправки отзыва
+        reviewForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const reviewText = document.getElementById('reviewText').value;
+            const currentDate = getCurrentDate();
+
+            if (!reviewText.trim()) {
+                alert('Пікір енгізіңіз!');
+                return;
+            }
+
+            try {
+                // Отправка отзыва на сервер
+                const response = await fetch('/api/reviews', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: reviewText,
+                        date: currentDate
+                    })
+                });
+
+                if (response.ok) {
+                    // Создаем новую карточку отзыва с данными текущего пользователя
+                    const newReview = createReviewCard(
+                        currentUser.name + ' ' + currentUser.surname,
+                        reviewText,
+                        currentDate,
+                        currentUser.initials
+                    );
+
+                    // Добавляем в начало списка
+                    reviewsGrid.insertBefore(newReview, reviewsGrid.firstChild);
+
+                    // Анимация появления
+                    setTimeout(() => {
+                        newReview.classList.add('show');
+                    }, 10);
+
+                    // Очищаем форму
+                    reviewForm.reset();
+
+                    // Прокручиваем к новому отзыву
+                    newReview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    alert('Қате орын алды!');
+                }
+            } catch (error) {
+                console.error('Error submitting review:', error);
+                alert('Қате орын алды!');
+            }
+        });
+
+        // Показ/скрытие меню пользователя
+        userIcon.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('show');
+        });
+
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', function() {
+            dropdownMenu.classList.remove('show');
+        });
+
+        // Выход из аккаунта
+        logoutBtn.addEventListener('click', function() {
+            window.location.href = '/logout';
+        });
+
+        // Загрузка данных при загрузке страницы
+        window.addEventListener('load', async function() {
+            await checkAuthentication();
+        });
+    </script>
+</body>
+</html>

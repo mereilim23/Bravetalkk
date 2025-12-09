@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Кіру</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    <div class="logo-header">
+        <span class="sun-icon">☀️</span>
+        <span class="logo-text">BraveTalk</span>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-form">
+            <h2>Email</h2>
+            <form method="POST">
+            <input type="email" name="email"  placeholder="Value" class="input-field">
+            
+            <h2>Құпия сөз енгізіңіз!</h2>
+            <input type="password" name="password" placeholder="Value" class="textarea-field">
+            {{ error }}
+            <button type="submit" class="auth-button">Келісу</button>
+            </form>
+            <a href="/register" class="link">Тіркелу</a>
+        </div>
+    </div>
+
+    <div class="illustration">
+        <div class="podium left"></div>
+        <div class="speaker"></div>
+        <div class="podium right"></div>
+    </div>
+
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+</body>
+</html>

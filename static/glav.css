@@ -1,0 +1,710 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 28px;
+}
+
+.sun-icon {
+    font-size: 32px;
+}
+
+.logo-text {
+    font-family: 'Brush Script MT', cursive;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    background: white;
+}
+
+.start-btn {
+    background: #4A6FA5;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.start-btn:hover {
+    background: #3d5a87;
+    transform: translateY(-2px);
+}
+
+/* Hero секция */
+.hero {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 40px;
+    background: rgba(180, 160, 200, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Иконки функций */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.feature-card {
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Карточки упражнений */
+.exercises {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px;
+    flex-wrap: wrap;
+}
+
+.exercise-card {
+    background: rgba(255, 255, 200, 0.3);
+    border: 3px solid #FFF8DC;
+    border-radius: 15px;
+    padding: 15px;
+    width: 280px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+}
+
+.exercise-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.exercise-card p {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Боковая панель с отзывами */
+.sidebar {
+    position: fixed;
+    right: 20px;
+    top: 150px;
+    width: 320px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.testimonial {
+    background: rgba(200, 180, 200, 0.5);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.testimonial-header img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.testimonial-header h4 {
+    font-size: 16px;
+    color: #333;
+}
+
+.testimonial-header span {
+    font-size: 12px;
+    color: #666;
+}
+
+.testimonial p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Облака */
+.clouds {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+    opacity: 0.8;
+}
+
+.cloud1 {
+    width: 150px;
+    height: 60px;
+    bottom: 50px;
+    left: 5%;
+    animation: float 20s infinite;
+}
+
+.cloud2 {
+    width: 200px;
+    height: 80px;
+    bottom: 80px;
+    right: 10%;
+    animation: float 25s infinite;
+}
+
+.cloud3 {
+    width: 180px;
+    height: 70px;
+    bottom: 30px;
+    left: 40%;
+    animation: float 22s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Страницы авторизации */
+.logo-header {
+    text-align: center;
+    padding: 40px;
+    font-size: 48px;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.auth-form {
+    background: rgba(200, 180, 200, 0.5);
+    padding: 40px;
+    border-radius: 20px;
+    width: 450px;
+    backdrop-filter: blur(10px);
+}
+
+.auth-form h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.auth-form h2:first-child {
+    margin-top: 0;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    background: white;
+}
+
+.textarea-field {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+    background: white;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.auth-button:hover {
+    background: #555;
+}
+
+.link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #4A6FA5;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Иллюстрация подиума */
+.illustration {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    pointer-events: none;
+}
+
+.podium {
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 150px;
+    background: #D4A574;
+    border-radius: 10px 10px 0 0;
+}
+
+.podium.left {
+    left: 10%;
+}
+
+.podium.right {
+    right: 10%;
+}
+
+.speaker {
+    position: absolute;
+    bottom: 150px;
+    left: 5%;
+    width: 100px;
+    height: 100px;
+    background: #FF7F7F;
+    border-radius: 50% 50% 0 0;
+}
+
+/* Сетка упражнений */
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.exercise-item {
+    background: rgba(200, 200, 220, 0.4);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.exercise-item:hover {
+    transform: scale(1.05);
+    background: rgba(200, 200, 220, 0.6);
+}
+
+.exercise-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.exercise-item p {
+    font-size: 14px;
+    color: #333;
+}
+
+/* Поиск */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(173, 216, 230, 0.5);
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px;
+    font-size: 14px;
+    width: 200px;
+}
+
+.search-box span {
+    font-size: 20px;
+    margin-left: 10px;
+}
+
+/* Кнопка закрытия */
+.close-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.close-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+/* Иконка пользователя */
+.user-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(180, 150, 200, 0.6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Контейнер отзывов */
+.opinions-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.opinion-card {
+    background: rgba(240, 220, 240, 0.5);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.opinion-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: #E0E0E0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #666;
+}
+
+.opinion-header h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.opinion-header span {
+    font-size: 12px;
+    color: #666;
+}
+
+.opinion-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Список упражнений */
+.exercise-list {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.exercise-list-item {
+    background: rgba(240, 230, 250, 0.5);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exercise-list-item span {
+    font-size: 16px;
+    color: #333;
+}
+
+.vote-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.vote-btn {
+    background: rgba(200, 200, 200, 0.5);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.vote-btn:hover {
+    background: rgba(200, 200, 200, 0.8);
+    transform: scale(1.1);
+}
+
+/* Нижние иконки */
+.menu-icon, .user-icon-bottom {
+    position: fixed;
+    bottom: 30px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.menu-icon {
+    right: 100px;
+}
+
+.user-icon-bottom {
+    right: 30px;
+}
+
+/* Модальное окно достижений */
+.achievement-modal {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 50px;
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.6), rgba(221, 160, 221, 0.6));
+    border-radius: 30px;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.achievement-modal h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.achievement-cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.achievement-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+}
+
+.achievement-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.achievement-card h3 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.achievement-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.achievement-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.achievement-btn:hover {
+    background: #555;
+}
+
+.start-btn-small {
+    width: 40px;
+    height: 40px;
+    background: #4A6FA5;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .exercises-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .opinions-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        margin: 20px auto;
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .exercises-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px;
+    }
+
+    .achievement-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}

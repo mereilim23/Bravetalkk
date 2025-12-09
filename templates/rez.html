@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Тест нәтижесі</title>
+    <link rel="stylesheet" href="../static/test.css">
+    <link rel="stylesheet" href="../static/glav.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="sun-icon">☀️</span>
+            <span class="logo-text">BraveTalk</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/test">Сынақ</a></li>
+            <li><a href="/exercises">Жаттығулар</a></li>
+            <li><a href="/motivation">Мотивациялар</a></li>
+            <li><a href="/otzyv">Пікір және қолдау</a></li>
+        </ul>
+        <div class="user-icon"><a href="/profile">👤</a></div>
+    </nav>
+
+    <div class="result-container">
+        <div class="result-icon">📊</div>
+        <h1 class="result-title">Тест нәтижесі</h1>
+        <p class="test-subtitle">Сіздің қорқынышыңыздың түрі мен деңгейі анықталды</p>
+
+        <div class="score-container">
+            <h3>Сіздің жиынтық бағаңыз:</h3>
+            <div class="score-value">{{ score }}</div>
+            <div class="score-max">40-тан</div>
+            <div class="score-bar">
+                <div class="score-fill" id="resultFill" style="width: {{ (score|int / max_score * 100)|int }}%"></div>
+            </div>
+        </div>
+
+        <div class="fear-type">
+            Қорқыныш түрі: <span style="color: #4A90E2;">{{ fear_type }}</span>
+        </div>
+
+        <div class="advice-container">
+            <div class="advice-title">Сізге арналған кеңестер:</div>
+            <p class="advice-text">{{ advice }}</p>
+        </div>
+
+        <div class="recommendations">
+            <div class="recommendation-card">
+                <div class="recommendation-icon">🧘‍♂️</div>
+                <h3>Тыныс алу жаттығулары</h3>
+                <p>Күнделікті 5-10 минут тыныс алу жаттығуларын жасаңыз. Бұл стресті азайтады</p>
+            </div>
+            <div class="recommendation-card">
+                <div class="recommendation-icon">📝</div>
+                <h3>Дәптер жазбалары</h3>
+                <p>Әр күн сайын 5 минут өзіңіз туралы жақсы ойларды жазыңыз</p>
+            </div>
+            <div class="recommendation-card">
+                <div class="recommendation-icon">🎯</div>
+                <h3>Басқа адаммен сөйлесу</h3>
+                <p>Ауырсынбай, бір адаммен қысқа сөйлесулерден бастаңыз</p>
+            </div>
+            <div class="recommendation-card">
+                <div class="recommendation-icon">💪</div>
+                <h3>Постепенный прогресс</h3>
+                <p>Әр аптада бір кішігірім қиындықты жеңіңіз</p>
+            </div>
+        </div>
+
+        <div class="result-buttons">
+            <a href="/test" class="result-btn btn-retake">
+                <span>🔄</span> Тестті қайталау
+            </a>
+            <a href="/exercises" class="result-btn btn-exercises">
+                <span>🎯</span> Жаттығуларды бастау
+            </a>
+            <a href="/" class="result-btn btn-home">
+                <span>🏠</span> Басты бетке оралу
+            </a>
+        </div>
+    </div>
+
+    <!-- Облака -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+    </div>
+
+    <script>
+        // Анимация прогресс бара
+        window.addEventListener('load', () => {
+            const fill = document.getElementById('resultFill');
+            const currentWidth = fill.style.width;
+            fill.style.width = '0%';
+
+            setTimeout(() => {
+                fill.style.width = currentWidth;
+            }, 300);
+        });
+    </script>
+</body>
+</html>

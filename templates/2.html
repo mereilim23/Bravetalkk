@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BraveTalk - Басты бет</title>
+    <link rel="stylesheet" href="../static/glav.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="sun-icon">☀️</span>
+            <span class="logo-text">BraveTalk</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/exercises" onclick="showModal(event)">Жаттығулар</a></li>
+            <li><a href="/motivation" onclick="showModal(event)">Мотивациялар</a></li>
+            <li><a href="/otzyv" onclick="showModal(event)">Пікір және қолдау</a></li>
+        </ul>
+        <div class="user-icon"><a href="/profile">👤</a></div>
+    </nav>
+
+    <section class="hero">
+        <h1>Сенімді сөйлей біл!</h1>
+        <p class="subtitle">"Қадамдық онлайн көмекші. Көрермен алдында еркін сөйлеп, сөз сөйлеуден лаззат алғысы келетіндер үшін."</p>
+        <p class="description">Бұл көмекші - кез келген адамға өз сөздерін сенімді түрде жеткізіп, аудиториямен байланыс орнату өнерін меңгеруге арналған тиімді құрал. Қадам-қадаммен ұсынылған кеңестер мен жаттығулар арқылы, сіз өзіңіздің сөйлеу қабілетіңізді жақсартуға және кез келген жағдайды жеңіл әрі қызықты өткізуге дайын боласыз.</p>
+
+        <!-- Новая кнопка теста в герое -->
+        <div style="margin-top: 30px;">
+            <a href="/test" class="start-btn" style="text-decoration: none; display: inline-block; padding: 15px 40px; font-size: 18px; border-radius: 30px; background: linear-gradient(135deg, #87CEEB 0%, #4A90E2 100%); color: white; font-weight: bold; box-shadow: 0 10px 25px rgba(135, 206, 235, 0.3); transition: all 0.3s;">
+                Тест жасау: Қорқынышыңызды анықтаңыз! 🎯
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎤</div>
+            <h3>Сенімділік</h3>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>Практика</h3>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>Қолдау</h3>
+        </div>
+    </section>
+
+    <section class="exercises">
+        <div class="exercise-card">
+            <img src="https://fikiwiki.com/uploads/posts/2022-02/thumbs/1644816319_1-fikiwiki-com-p-kartinki-pro-uverennost-v-sebe-1.jpg" alt="Супергерой">
+            <p>Өзіңізді сенімді сезіну үшін қалаған мотивация оқи аласыз!</p>
+        </div>
+        <div class="exercise-card">
+            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=300&h=200&fit=crop" alt="Ми жаттығуы">
+            <p>Жаттығу жасап сайлеу мәнерін дұрыстай аласыз!</p>
+        </div>
+        <div class="exercise-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=200&fit=crop" alt="Әңгіме">
+            <p>Сіз жалғыз емессіз,басқа қолданушылардың пікірін оқи аласыз!</p>
+        </div>
+    </section>
+
+    <!-- ПЕРЕМЕЩЕННЫЙ БЛОК ОТЗЫВОВ - теперь он в основном потоке документа -->
+    <section class="testimonials-section">
+        <div class="sidebar">
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <img src="https://ui-avatars.com/api/?name=PM&background=e0e0e0" alt="Рымбек Мерейлім">
+                    <div>
+                        <h4>Рымбек Мерейлім</h4>
+                        <span>12.09.2025</span>
+                    </div>
+                </div>
+                <p>Маған бәрі қатты ұнады! Әсіресе видеолар өте пайдалы екен. Бұрын өзімді сенімсіз сезінетінмін, енді бойымда күш пайда болды. Сіздер де қолдарыңыздан келетініне сенімдірек!</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <img src="https://ui-avatars.com/api/?name=AM&background=e0e0e0" alt="Айдос Мұхтар">
+                    <div>
+                        <h4>Айдос Мұхтар</h4>
+                        <span>15.09.2025</span>
+                    </div>
+                </div>
+                <p>Платформа өте жақсы құрылған. Жаттығулар практикалық және қызықты. Енді презентация жасауға қорықпаймын!</p>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-header">
+                    <img src="https://ui-avatars.com/api/?name=ZK&background=e0e0e0" alt="Жанар Күнәз">
+                    <div>
+                        <h4>Жанар Күнәз</h4>
+                        <span>18.09.2025</span>
+                    </div>
+                </div>
+                <p>Өте керемет жоба! Барлық материалдар түсінікті және қолжетімді. Ұсынамын!</p>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+</html>

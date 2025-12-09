@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қош келдің!{{ first_name }} {{ last_name }}!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .clouds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 10%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 120px;
+            height: 50px;
+            top: 20%;
+            right: 15%;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .cloud2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 70px;
+            height: 50px;
+            top: -20px;
+            right: 15px;
+        }
+
+        .cloud3 {
+            width: 80px;
+            height: 35px;
+            top: 60%;
+            left: 20%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        .cloud3::before {
+            width: 45px;
+            height: 45px;
+            top: -20px;
+            left: 8px;
+        }
+
+        .cloud3::after {
+            width: 50px;
+            height: 35px;
+            top: -12px;
+            right: 8px;
+        }
+
+        .cloud4 {
+            width: 110px;
+            height: 45px;
+            bottom: 15%;
+            right: 10%;
+            animation-duration: 32s;
+            animation-delay: -15s;
+        }
+
+        .cloud4::before {
+            width: 55px;
+            height: 55px;
+            top: -28px;
+            left: 12px;
+        }
+
+        .cloud4::after {
+            width: 65px;
+            height: 45px;
+            top: -18px;
+            right: 12px;
+        }
+
+        .cloud5 {
+            width: 90px;
+            height: 38px;
+            top: 40%;
+            right: 5%;
+            animation-duration: 27s;
+            animation-delay: -8s;
+        }
+
+        .cloud5::before {
+            width: 48px;
+            height: 48px;
+            top: -22px;
+            left: 10px;
+        }
+
+        .cloud5::after {
+            width: 55px;
+            height: 38px;
+            top: -14px;
+            right: 10px;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(0) translateY(0);
+            }
+            25% {
+                transform: translateX(30px) translateY(-20px);
+            }
+            50% {
+                transform: translateX(-20px) translateY(-30px);
+            }
+            75% {
+                transform: translateX(20px) translateY(-10px);
+            }
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: rotate(90deg);
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 126, 179, 0.3);
+            z-index: 2;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #ff6ba3 0%, #ff5a7e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 126, 179, 0.4);
+        }
+
+        .logout-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .title {
+            color: white;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 40px 0 30px 0;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            padding-top: 10px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .icon-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .icon-badge.info {
+            background: linear-gradient(135deg, #4a90e2 0%, #67b5f5 100%);
+        }
+
+        .card-text h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .card-text p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .result-modal.hidden {
+            display: none;
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        .stats-container, .saved-container {
+            text-align: center;
+        }
+
+        .stats-container h2, .saved-container h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            font-size: 48px;
+        }
+
+        .stat-info {
+            text-align: left;
+            flex: 1;
+        }
+
+        .stat-info h3 {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+        }
+
+        .encouragement {
+            font-size: 20px;
+            color: #4caf50;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 32px;
+                margin-top: 60px;
+            }
+
+            .card {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .card-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .logout-btn {
+                top: 15px;
+                right: 15px;
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .close-btn {
+                top: 15px;
+                left: 15px;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+            }
+
+            .modal {
+                padding: 25px;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 28px;
+                margin-top: 70px;
+            }
+
+            .logout-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .logout-btn span {
+                display: none;
+            }
+
+            .logout-btn::after {
+                content: "🚪";
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="cloud cloud4"></div>
+        <div class="cloud cloud5"></div>
+    </div>
+
+    <div class="modal">
+        <!-- Кнопка закрытия -->
+        <a href="/"><button class="close-btn">&times;</button></a>
+
+        <!-- Кнопка выхода -->
+        <a href="/logout" class="logout-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Шығу</span>
+        </a>
+
+        <h1 class="title">Қош келдің!{{ first_name }} {{ last_name }}!</h1>
+
+        <div class="card">
+            <div class="card-content">
+                <div class="icon-badge info">
+                    <span>ℹ️</span>
+                </div>
+                <div class="card-text">
+                    <h2>Сақтаулы мәлімет</h2>
+                    <p>Өзіңізге ұнаған мәліметтер сақтаулы!</p>
+                </div>
+            </div>
+            <a href="/cart"><button class="btn">Менің сақталғандарым</button></a>
+        </div>
+    </div>
+
+    <div id="resultModal" class="result-modal hidden">
+        <div class="result-content">
+            <button class="close-btn" onclick="closeResult()">&times;</button>
+            <div id="resultText"></div>
+        </div>
+    </div>
+
+    <script>
+        // Данные теперь могут быть динамическими
+        let videosWatched = 15;
+        let performance = 87;
+        let savedItems = [
+            "Жаттығу 1"
+        ];
+
+        function showProgress() {
+            const resultText = document.getElementById('resultText');
+            resultText.innerHTML = `
+                <div class="stats-container">
+                    <h2>📊 Сіздің статистикаңыз</h2>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎥</div>
+                        <div class="stat-info">
+                            <h3>Көрген видеолар</h3>
+                            <p class="stat-number">${videosWatched} видео</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3>Үлгеріміңіз</h3>
+                            <p class="stat-number">${performance}%</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${performance}%"></div>
+                    </div>
+                    <p class="encouragement">🎉 Өте жақсы нәтиже! Алға!</p>
+                </div>
+            `;
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function closeResult() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        // Функция выхода с подтверждением
+        document.querySelector('.logout-btn').addEventListener('click', function(e) {
+            if (!confirm("Шынымен шығуға қажетті ме?")) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

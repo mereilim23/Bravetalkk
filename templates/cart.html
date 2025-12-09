@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - BraveTalk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-count {
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .page-title {
+            color: white;
+            text-align: center;
+            font-size: 36px;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .empty-cart {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            margin: 50px auto;
+            max-width: 600px;
+        }
+
+        .empty-cart h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .empty-cart a:hover {
+            transform: scale(1.05);
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cart-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+
+        .item-type {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .item-type.exercise {
+            background: #4CAF50;
+        }
+
+        .item-type.motivation {
+            background: #FF9800;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #ff4757;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.3s;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .item-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .item-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .view-btn, .remove-btn-large {
+            flex: 1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn {
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .remove-btn-large {
+            background: #ff4757;
+            color: white;
+        }
+
+        .view-btn:hover, .remove-btn-large:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .cart-footer {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cart-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .cart-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .back-btn {
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">☀️</span>
+                <span class="logo-text">BraveTalk</span>
+            </div>
+
+            <div class="user-info">
+                <span>Бүгінгі күнің сәтті өтсін,{{ user.Name }}!</span>
+                <div class="cart-count" id="cartCount">{{ cart_items|length }}</div>
+            </div>
+        </div>
+
+        <h1 class="page-title">📚 Менің сақталғандарым</h1>
+
+        {% if cart_items %}
+            <div class="cart-grid">
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <div class="item-header">
+                        <span class="item-type {{ item.item_type }}">
+                            {% if item.item_type == 'exercise' %}
+                                Жаттығу
+                            {% else %}
+                                Мотивация
+                            {% endif %}
+                        </span>
+                        <form method="post" action="/cart/remove" style="display: inline;">
+                            <input type="hidden" name="item_id" value="{{ item.item_id }}">
+                            <input type="hidden" name="item_type" value="{{ item.item_type }}">
+
+                        </form>
+                    </div>
+
+                    <div class="item-content">
+                        <h3>
+                            {% if item.item_type == 'exercise' %}
+                                {{ item.exercise_name or 'Жаттығу ' + item.item_id|string }}
+                            {% else %}
+                                {{ item.motivation_name or 'Мотивация ' + item.item_id|string }}
+                            {% endif %}
+                        </h3>
+                        <p>Сақталған күні: {{ item.added_at }}</p>
+                    </div>
+
+                    <div class="item-actions">
+                        <a href="{% if item.item_type == 'exercise' %}/exercise/{{ item.item_id }}{% else %}/motivation/{{ item.item_id }}{% endif %}"
+                           class="view-btn">
+                            Көру
+                        </a>
+                        <form method="post" action="/cart/remove" style="display: inline; width: 100%;">
+                            <input type="hidden" name="item_id" value="{{ item.item_id }}">
+                            <input type="hidden" name="item_type" value="{{ item.item_type }}">
+                            <button type="submit" class="remove-btn-large">Өшіру</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-footer">
+                <p>Барлығы: <strong>{{ cart_items|length }}</strong> элемент сақталған</p>
+                <p><a href="/exercises">Жаттығуларды қарау</a> | <a href="/motivation">Мотивацияларды қарау</a></p>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <h2>🛒 Сақталғандар бос</h2>
+                <p>Сіз әлі ешнәрсені сақтаған жоқсыз. Жаттығулар мен мотивацияларды сақтау үшін оларды қарап шығыңыз.</p>
+                <a href="/exercises">Жаттығуларды қарау</a>
+            </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">🏠</a>
+    </div>
+
+    <script>
+        // Обновляем счетчик корзины
+        async function updateCartCount() {
+            try {
+                const response = await fetch('/api/cart/count');
+                const data = await response.json();
+                document.getElementById('cartCount').textContent = data.count;
+            } catch (error) {
+                console.error('Ошибка при обновлении счетчика корзины:', error);
+            }
+        }
+
+        // Обработка удаления через AJAX для лучшего UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const removeForms = document.querySelectorAll('form[action="/cart/remove"]');
+
+            removeForms.forEach(form => {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(this);
+                    const itemId = formData.get('item_id');
+                    const itemType = formData.get('item_type');
+
+                    try {
+                        const response = await fetch('/cart/remove', {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        if (response.ok) {
+                            // Удаляем элемент из DOM
+                            const itemElement = this.closest('.cart-item');
+                            if (itemElement) {
+                                itemElement.style.opacity = '0';
+                                itemElement.style.transform = 'translateY(-20px)';
+                                setTimeout(() => {
+                                    itemElement.remove();
+                                    updateCartCount();
+
+                                    // Если корзина пуста, показываем сообщение
+                                    if (document.querySelectorAll('.cart-item').length === 0) {
+                                        location.reload();
+                                    }
+                                }, 300);
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Ошибка при удалении:', error);
+                        location.reload();
+                    }
+                });
+            });
+
+            // Обновляем счетчик при загрузке
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
